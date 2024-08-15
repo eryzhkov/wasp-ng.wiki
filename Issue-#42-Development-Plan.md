@@ -70,9 +70,9 @@ insert into core.web_core_config (id, key, value, description, created_at, updat
 values (uuid_generate_v4(), 'MAX_FAILED_LOGINS', '3', 'Maximal number of the failed logins', now(), now());
 
 insert into core.web_core_config (id, key, value, description, created_at, updated_at) 
-values (uuid_generate_v4(), 'FAILED_LOGINS_INTERVAL_IN_MINUTES', '3', 'The maximal time period between failed logins', now(), now());
+values (uuid_generate_v4(), 'FAILED_LOGINS_INTERVAL_MINUTES', '3', 'The maximal time period between failed logins', now(), now());
 
-insert into core.web_core_config (id, key, value, ref_data_types, created_at, updated_at) 
+insert into core.web_core_config (id, key, value, description, created_at, updated_at) 
 values (uuid_generate_v4(), 'LOCK_EXPIRATIOM_TIME_MINUTES', '10', 'It defines how many time (in minutes) shall be passed to unlock the locked account', now(), now());
 
 ```
