@@ -77,8 +77,12 @@ values (uuid_generate_v4(), 'LOCK_EXPIRATIOM_TIME_MINUTES', '10', 'It defines ho
 
 ```
 
-## Authentication logic changes
+## Open questions
 
-### Configuration
+### 1. What about the embedded user?
 
-We need a bean to hold the parameters from the web_core_config tables. The bean should keep the configuration parameters in the internal data structure for the quick access and provide a way to update them for the authorized users (CORE_MANAGER role???).
+Right now the embedded user is not stored in the database and has maximal permissions in the application. It looks like there is no way to lock the user. It's a potential security breach...
+
+Workaround 1. All LAP related information for the user can be kept just in-memory.
+
+**Workaround 2**. There is no more any embedded users. The application checks during start up if the user with the defined name is present in the database. If not, the application just creates one. So, there is no need for the special branch in the authentication logic for the embedded user.
