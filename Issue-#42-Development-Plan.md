@@ -19,7 +19,7 @@ The LAP operates with the following facts:
 - The timestamp of the last failed login.
 - The timestamp of the lock account event.
 
-### Authentication policy changes
+### The updated authentication logic
 
 Right after the authentication provider (AP) gets the user details but before the authentication process the AP does the steps:
 
