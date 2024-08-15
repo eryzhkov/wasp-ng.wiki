@@ -2,7 +2,7 @@
 
 ## Intro
 
-The specifications below are for the [issue-43](../../issue/43)
+The specifications below are for the [issue-43](../issue/43)
 
 ## Database changes
 
