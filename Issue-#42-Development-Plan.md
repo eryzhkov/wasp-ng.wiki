@@ -48,6 +48,8 @@ If a user was authenticated:
 
 ## Database changes
 
+Add new status LOCKED to the core.user_statuses.
+
 The following columns to be added to the core.users:
 
 - locked_at timestampz
@@ -77,13 +79,3 @@ insert into core.web_core_config (id, key, value, description, created_at, updat
 values (uuid_generate_v4(), 'LOCK_EXPIRATIOM_TIME_MINUTES', '10', 'It defines how many time (in minutes) shall be passed to unlock the locked account', now(), now());
 
 ```
-
-## Open questions
-
-### 1. What about the embedded user?
-
-Right now the embedded user is not stored in the database and has maximal permissions in the application. It looks like there is no way to lock the user. It's a potential security breach...
-
-Workaround 1. All LAP related information for the user can be kept just in-memory.
-
-**Workaround 2**. There is no more any embedded users. The application checks during start up if the user with the defined name is present in the database. If not, the application just creates one. So, there is no need for the special branch in the authentication logic for the embedded user.
