@@ -50,32 +50,10 @@ If a user was authenticated:
 
 Add new status LOCKED to the core.user_statuses.
 
-The following columns to be added to the core.users:
+Add new configuration properties:
 
-- locked_at timestampz
-- failed_logins_counter int not null default 0
-- last_failed_login_at timestampz
-
-Add new table core.wasp_core_config:
-
-- id uuid PK
-- key varchar(100) not null unique
-- value text not null
-- description text not null,
-- created_at timestampz not null
-- updated_at timestampz not null
-
-The following configuration parameters have to be added:
-
-```sql
-
-insert into core.web_core_config (id, key, value, description, created_at, updated_at) 
-values (uuid_generate_v4(), 'MAX_FAILED_LOGINS', '3', 'Maximal number of the failed logins', now(), now());
-
-insert into core.web_core_config (id, key, value, description, created_at, updated_at) 
-values (uuid_generate_v4(), 'FAILED_LOGINS_INTERVAL_MINUTES', '3', 'The maximal time period between failed logins', now(), now());
-
-insert into core.web_core_config (id, key, value, description, created_at, updated_at) 
-values (uuid_generate_v4(), 'LOCK_EXPIRATIOM_TIME_MINUTES', '10', 'It defines how many time (in minutes) shall be passed to unlock the locked account', now(), now());
-
+```
+wasp.security.max.failed.logins=3
+wasp.security.failed.logins.interval.minutes=5
+wasp.security.lock.expiration.minutes=5
 ```
