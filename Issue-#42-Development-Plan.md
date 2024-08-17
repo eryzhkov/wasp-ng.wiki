@@ -50,6 +50,14 @@ If a user was authenticated:
 
 Add new status LOCKED to the core.user_statuses.
 
+The following columns to be added to the core.users:
+
+- locked_at timestampz
+- failed_logins_counter int not null default 0
+- last_failed_login_at timestampz
+
+## Configuration changes
+
 Add new configuration properties:
 
 ```
